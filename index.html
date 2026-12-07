@@ -420,6 +420,26 @@
         border-width: 1.5px;
     }
 }
+        @media (max-width: 480px) {
+    .features {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .features .card {
+        width: 100%;
+        margin: 0;
+    }
+
+    .features .card-btn {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 5px;
+        font-size: 0.75rem;
+        text-align: center;
+    }
+}
     </style>
 </head>
 <body>
