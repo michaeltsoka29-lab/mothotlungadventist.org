@@ -411,6 +411,25 @@
         }
                 .branch-icon i { font-size: 1.6rem; color: var(--primary-green); }
         .branch-detail i { color: var(--accent-gold); margin-right: 8px; width: 14px; text-align: center; }
+        .poster-container {
+    position: relative;
+    max-width: 500px;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.poster-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+}
           </style>
 </head>
 <body>
@@ -560,7 +579,14 @@
         </div>
     </div>
 </section>
+<!-- Poster Popup -->
+<div id="posterPopup" class="poster-overlay">
+    <div class="poster-container">
+        <button class="close-poster" onclick="closePoster()">&times;</button>
 
+        <img src="poster.png" alt="Announcement Poster">
+    </div>
+</div>
 <!-- FOOTER -->
 <footer class="site-footer">
     <div class="footer-content">
@@ -913,6 +939,18 @@
         document.getElementById('media-popup').style.display = 'none';
         sessionStorage.setItem('popupClosed', 'true');
     }
+    
+function closePoster() {
+    document.getElementById("posterPopup").style.display = "none";
+}
+
+// Close when clicking outside the poster
+document.getElementById("posterPopup").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closePoster();
+    }
+});
+
 </script>
 
 <script>
