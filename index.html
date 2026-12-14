@@ -430,11 +430,43 @@
     box-shadow: none;
     border-radius: 0;
 }
+        .poster-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    padding: 15px;
+}
+
+.close-poster {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #222;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 2;
+}
           </style>
 </head>
 <body>
 
+<!-- Poster Popup -->
+<div id="posterPopup" class="poster-overlay">
+    <div class="poster-container">
+        <button class="close-poster" onclick="closePoster()">&times;</button>
 
+        <img src="poster.png" alt="Announcement Poster">
+    </div>
+</div>
 <!-- CONTACT BAR -->
 <div class="contact-bar">
     <div class="contact-bar-inner">
@@ -579,14 +611,7 @@
         </div>
     </div>
 </section>
-<!-- Poster Popup -->
-<div id="posterPopup" class="poster-overlay">
-    <div class="poster-container">
-        <button class="close-poster" onclick="closePoster()">&times;</button>
 
-        <img src="poster.png" alt="Announcement Poster">
-    </div>
-</div>
 <!-- FOOTER -->
 <footer class="site-footer">
     <div class="footer-content">
